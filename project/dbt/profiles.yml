@@ -1,0 +1,14 @@
+# Подключение dbt к Postgres. Секрет здесь НЕ хранится:
+# он берётся из переменной окружения SARIEVA_PG_PASS (задаётся в терминале перед запуском).
+sarieva_steam:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: postgres
+      port: 5432
+      user: sarieva
+      pass: "{{ env_var('SARIEVA_PG_PASS') }}"
+      dbname: aiacademy
+      schema: sarieva_datamart
+      threads: 1

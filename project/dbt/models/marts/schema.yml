@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: dm_daily_sales_dbt
+    description: >
+      Продажи по дням. Зерно: один день. Та же витрина, что dm_daily_sales из DAG,
+      посчитанная через dbt. Выручка = сумма price_usd заказов со статусом paid.
+    columns:
+      - name: sales_date
+        description: "День продаж (ключ витрины)"
+        tests: [unique, not_null]
+      - name: orders_total
+        description: "Все заказы за день, любой статус"
+        tests: [not_null]
+      - name: orders_paid
+        description: "Оплаченные заказы"
+      - name: orders_refunded
+        description: "Заказы с возвратом"
+      - name: orders_pending
+        description: "Заказы, ожидающие оплаты"
+      - name: revenue_usd
+        description: "Выручка, $: сумма price_usd оплаченных заказов"
+        tests: [not_null]
+      - name: refunds_usd
+        description: "Сумма возвратов, $"
+      - name: avg_check_usd
+        description: "Средний чек оплаченного заказа, $"
+      - name: customers
+        description: "Число разных покупателей с оплатой"
+      - name: players_online
+        description: "Steam API: суммарный онлайн всех игр каталога в этот день"

@@ -1,0 +1,39 @@
+customer_id text primary key,
+customer_unique_id text not null,
+zip_code_prefix text not null,
+city text not null,
+state text not null check (state ~ '^[A-Z]{2}$'),
+updated_at timestamptz not null default now()
+);
+
+create table if not exists testqa.sellers(
+    seller_id text primary key,
+    zip_code_prefix text not null,
+    city text not null,
+    state text not null check (state ~ '^[A-Z]{2}$'),
+    updated_at timestamptz not null default now()
+);
+
+create table if not exists testqa.sellers(
+    seller_id text primary key,
+    zip_code_prefix text not null,
+    city text not null,
+    state text not null check (state ~ '^[A-Z]{2}$'),
+    updated_at timestamptz not null default now()
+);
+
+create or replace function testqa.set_updated_at()
+returns trigger language plpgsql as $$
+begin
+    new.updated_at := now();
+    return new;
+end;
+$$;
+
+drop trigger if exists trg_customers_updated_at on testqa.customers;
+create trigger trg_customers_updated_at
+    before update on testqa.customers
+    for each row execute function testqa.set_updated_at();
+
+alter table testqa.customers replica identity full;
+alter table testqa.sellers replica identity default;

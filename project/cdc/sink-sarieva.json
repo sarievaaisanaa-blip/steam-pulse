@@ -1,0 +1,24 @@
+{
+  "name": "sink-sarieva",
+  "config": {
+    "connector.class": "io.debezium.connector.jdbc.JdbcSinkConnector",
+    "tasks.max": "1",
+    "topics": "sarieva.sarieva.prices",
+
+    "connection.url": "jdbc:postgresql://postgres:5432/aiacademy?currentSchema=sarieva_ods",
+    "connection.username": "sarieva",
+    "connection.password": "${SARIEVA_PG_PASS}",
+
+    "table.name.format": "ods_prices",
+    "insert.mode": "upsert",
+    "primary.key.mode": "record_key",
+    "primary.key.fields": "appid",
+    "delete.enabled": "true",
+    "schema.evolution": "none",
+
+    "key.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "key.converter.schemas.enable": "true",
+    "value.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "value.converter.schemas.enable": "true"
+  }
+}

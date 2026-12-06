@@ -1,0 +1,27 @@
+name,genre,is_free,price_usd,release_date,achievements_count,easiest_pct,median_pct,rarest_pct,players_online
+Team Fortress 2,Shooter,t,0.00,"Oct 10, 2007",520,49.50,9.90,3.20,90598
+HELLDIVERS™ 2,Shooter,f,39.99,"Feb 8, 2024",38,95.40,56.90,11.10,22635
+PUBG: BATTLEGROUNDS,Shooter,t,0.00,"Dec 21, 2017",37,64.70,18.70,0.70,87054
+Phasmophobia,Horror,f,19.99,"Sep 18, 2020",54,60.30,19.35,1.30,7205
+Valheim,Survival,f,29.99,"Sep 9, 2026",53,19.50,0.80,0.00,36714
+Among Us,Party,f,4.99,"Nov 16, 2018",33,49.10,12.60,0.50,5537
+Terraria,Sandbox,f,9.99,"May 16, 2011",137,87.00,24.70,0.60,17339
+Baldur's Gate 3,RPG,f,59.99,"Aug 3, 2023",54,89.00,24.80,2.70,31895
+Cyberpunk 2077,RPG,f,59.99,"Dec 9, 2020",57,88.50,16.50,4.80,77843
+Hades,Action,f,24.99,"Sep 17, 2020",49,81.80,19.50,5.90,2093
+Apex Legends™,Shooter,t,0.00,"Nov 4, 2020",12,46.80,30.15,15.10,52693
+ELDEN RING,RPG,f,59.99,"Feb 24, 2022",42,74.90,42.40,10.50,16133
+Palworld,Survival,f,29.99,"Jul 9, 2026",75,92.50,15.70,0.60,18429
+Resident Evil 4,Horror,f,39.99,"Mar 23, 2023",46,86.10,20.95,5.20,5901
+Warframe,Action,t,0.00,"Mar 25, 2013",193,65.20,13.70,0.80,44309
+Overwatch®,Shooter,t,0.00,"Aug 10, 2023",164,51.10,6.20,0.30,42889
+Black Myth: Wukong,Action,f,59.99,"Aug 19, 2024",81,97.70,50.10,12.60,2625
+War Thunder,Simulation,t,0.00,"Aug 15, 2013",91,38.50,3.00,0.10,38937
+Path of Exile,RPG,t,0.00,"Oct 23, 2013",127,48.40,8.20,1.00,5765
+Rust,Survival,f,39.99,"Feb 8, 2018",116,73.00,3.50,0.00,65957
+Rocket League®,Sports,f,0.00,"Jul 6, 2015",88,90.60,32.25,3.70,21869
+Grand Theft Auto V Legacy,Action,f,0.00,"Apr 13, 2015",77,81.90,12.50,4.10,29242
+Tom Clancy's Rainbow Six Siege,Shooter,t,0.00,"Dec 1, 2015",48,26.10,16.80,4.10,59094
+Dead by Daylight,Horror,f,19.99,"Jun 14, 2016",311,63.10,4.90,0.20,37314
+Garry's Mod,Sandbox,f,9.99,"Nov 29, 2006",29,84.30,6.40,2.30,20234
+Stardew Valley,Simulation,f,14.99,"Feb 26, 2016",49,62.60,16.30,1.30,33477

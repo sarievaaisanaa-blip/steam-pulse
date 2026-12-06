@@ -1,0 +1,26 @@
+{
+  "name": "prices-source-sarieva",
+  "config": {
+    "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+    "tasks.max": "1",
+    "plugin.name": "pgoutput",
+
+    "database.hostname": "postgres",
+    "database.port": "5432",
+    "database.dbname": "aiacademy",
+    "database.user": "sarieva",
+    "database.password": "${SARIEVA_PG_PASS}",
+
+    "topic.prefix": "sarieva",
+    "table.include.list": "sarieva.prices",
+    "slot.name": "sarieva_prices_slot",
+    "publication.name": "sarieva_prices_pub",
+    "publication.autocreate.mode": "disabled",
+    "snapshot.mode": "initial",
+
+    "key.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "key.converter.schemas.enable": "true",
+    "value.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "value.converter.schemas.enable": "true"
+  }
+}

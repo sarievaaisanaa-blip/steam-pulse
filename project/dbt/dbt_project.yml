@@ -1,0 +1,15 @@
+# dbt-проект витрины. Запуск: см. README.md, раздел «dbt»
+name: steam_store
+version: "1.0"
+config-version: 2
+profile: sarieva_steam
+
+model-paths: ["models"]
+test-paths: ["tests"]
+
+models:
+  steam_store:
+    staging:
+      +materialized: ephemeral   # промежуточные модели: не создают таблиц, подставляются как подзапрос
+    marts:
+      +materialized: table       # витрина: создаётся таблица в sarieva_datamart

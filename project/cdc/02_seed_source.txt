@@ -1,0 +1,7 @@
+insert into testqa.customers
+(customer_id, customer_unique_id, zip_code_prefiz, city, state)
+select customer_id, customer_unique_id, zip_code_prefix, city, state from testqa_ods.ods_customers
+on conflict(customer_id) do nothing;
+
+
+insert into testqa

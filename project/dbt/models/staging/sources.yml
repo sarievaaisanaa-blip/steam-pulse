@@ -1,0 +1,32 @@
+version: 2
+
+sources:
+  - name: ods
+    description: "Очищенный слой ods, который заполняет DAG final_sarieva_pipeline"
+    schema: sarieva_ods
+    tables:
+      - name: ods_orders
+        description: "Заказы магазина, один заказ = одна строка"
+        columns:
+          - name: order_id
+            tests: [unique, not_null]
+          - name: order_date
+            tests: [not_null]
+          - name: status
+            tests:
+              - not_null
+              - accepted_values:
+                  values: ["paid", "refunded", "pending"]
+      - name: ods_games
+        description: "Каталог игр, одна игра = одна строка"
+        columns:
+          - name: appid
+            tests: [unique, not_null]
+      - name: ods_steam
+        description: "Снимок Steam API: одна игра за один день"
+
+  - name: datamart
+    description: "Витрины, которые считает DAG final_sarieva_datamart (для сверки с dbt)"
+    schema: sarieva_datamart
+    tables:
+      - name: dm_daily_sales
